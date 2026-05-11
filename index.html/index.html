@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“また私が我慢してる…”と思ったときに見るシート｜彩瀬みき</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-healing: #fff5f6; /* 癒やしの桜色 */
+            --text-main: #1a202c; /* 視認性の高い濃いグレー */
+            --accent-rose: #d88395; /* 落ち着いたローズ */
+            --soft-white: rgba(255, 255, 255, 0.9);
+            --line-green: #06C755;
+        }
+
+        body {
+            font-family: "UD Digi Kyokasho N-R", "UD Digi Kyokasho NK-R", "UD デジタル 教科書体 N-R", "Noto Sans JP", sans-serif;
+            background-color: var(--bg-healing);
+            color: var(--text-main);
+            line-height: 1.9;
+            overflow-x: hidden;
+            letter-spacing: 0.05em;
+        }
+
+        .font-serif { font-family: 'Noto Serif JP', serif; }
+
+        /* 柔らかい光の背景演出 */
+        .bg-glow-pink {
+            background: radial-gradient(circle at 10% 20%, rgba(216, 131, 149, 0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.6) 0%, transparent 40%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(216, 131, 149, 0.2);
+            border-radius: 16px;
+        }
+
+        .choice-card {
+            background: #ffffff;
+            border: 2px solid #f0dae0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .choice-card:hover {
+            border-color: var(--accent-rose);
+            background: #fffcfd;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(216, 131, 149, 0.15);
+        }
+
+        .step-screen {
+            display: none;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .step-screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #e9a3b2 0%, #d88395 100%);
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(216, 131, 149, 0.3);
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-rose);
+            margin: 2rem auto;
+            opacity: 0.8;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e6ccd3;
+            transition: all 0.3s;
+        }
+        .progress-dot.active {
+            background: var(--accent-rose);
+            width: 24px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-glow-pink">
+
+    <main class="max-w-2xl mx-auto px-6 py-12 md:py-20">
+
+        <!-- 1. 導入画面 -->
+        <div id="screen-intro" class="step-screen active">
+            <div class="text-center mb-12">
+                <span class="text-[11px] font-bold tracking-[0.5em] text-rose-500 uppercase mb-4 block">Reset Your Mind</span>
+                <h1 class="text-2xl md:text-4xl font-serif text-slate-900 font-black mb-6 leading-tight">
+                    “また私が我慢してる…”<br>と思ったときに見るシート
+                </h1>
+                <p class="text-sm text-slate-500 font-bold italic">— 夫とのやり取りで、疲れてしまうあなたへ —</p>
+            </div>
+
+            <div class="glass-panel p-8 md:p-12 mb-12 text-left space-y-8">
+                <p class="text-lg md:text-xl text-slate-800 font-serif leading-loose font-medium">
+                    「じゃあちょっとだけ、ゲームみたいにやってみましょうか。<br>
+                    深く考えなくて大丈夫ですよ。考える必要はないですからね。」
+                </p>
+                <p class="text-base md:text-lg text-slate-700 leading-relaxed border-l-4 border-rose-300 pl-6">
+                    いつもの夫とのやり取りの中で、<br>
+                    <span class="font-black text-slate-900 underline decoration-rose-300 underline-offset-8">“こっちの方が少しラクかも”</span><br>
+                    って思う方を、直感で選ぶだけで大丈夫です。
+                </p>
+                <p class="text-sm text-slate-400 italic">
+                    正解を探す必要はありませんよ。うまくやろうとしなくてもいいですからね。
+                </p>
+            </div>
+
+            <div class="text-center">
+                <button onclick="nextStep()" class="btn-rose px-12 py-6 rounded-full text-lg shadow-xl hover:brightness-105 active:scale-95 transition-all w-full md:w-auto">
+                    セッションをはじめる
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. 質問エリア -->
+        <div id="screen-quiz" class="step-screen">
+            <div class="flex justify-center gap-2 mb-10" id="progress-container"></div>
+            
+            <div id="question-box" class="space-y-10">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-bold text-rose-400 tracking-[0.3em] uppercase italic">Mindful Choice</span>
+                    <h2 class="text-xl md:text-2xl font-serif font-black text-slate-900 mt-2" id="q-title"></h2>
+                </div>
+                
+                <div class="grid gap-6">
+                    <div onclick="recordAnswer('A')" class="choice-card p-8 md:p-10 rounded-2xl flex items-start gap-6 shadow-sm group">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex-shrink-0 flex items-center justify-center font-black text-slate-400 group-hover:bg-slate-200 transition-colors">A</div>
+                        <p id="text-A" class="text-base md:text-lg font-bold text-slate-700 leading-relaxed pt-1"></p>
+                    </div>
+                    <div onclick="recordAnswer('B')" class="choice-card p-8 md:p-10 rounded-2xl flex items-start gap-6 shadow-sm group">
+                        <div class="w-10 h-10 rounded-full bg-rose-50 flex-shrink-0 flex items-center justify-center font-black text-rose-400 group-hover:bg-rose-100 transition-colors">B</div>
+                        <p id="text-B" class="text-base md:text-lg font-bold text-slate-700 leading-relaxed pt-1"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 結果・気づき・アクション -->
+        <div id="screen-result" class="step-screen">
+            <!-- 気づき -->
+            <div class="glass-panel p-8 md:p-12 mb-12 border-t-8 border-rose-300">
+                <div id="awareness-panel" class="hidden">
+                    <h3 class="text-xl font-serif font-black text-rose-500 mb-6 flex items-center gap-3">
+                        <i class="fas fa-feather-pointed"></i> Aが1つでもあった方へ
+                    </h3>
+                    <div class="text-sm md:text-base text-slate-600 space-y-6 leading-loose font-medium">
+                        <p>それは、これまでの関係の中で<br><span class="text-slate-900 font-bold border-b-2 border-rose-100">あなたが一生懸命、ちゃんと向き合ってきた証です。</span></p>
+                        <p>でもその一方で、少しだけ“自分の気持ちを後回しにする流れ”が続いている状態かもしれません。</p>
+                        <p class="bg-rose-50 p-4 rounded-lg italic">
+                            そしてきっとその瞬間、心のどこかで「本当はもう少しラクにしたい」と感じていたはずです。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ストップ -->
+            <div class="mb-12">
+                <h3 class="text-xl font-black text-center mb-8 flex items-center justify-center gap-3">
+                    <span class="w-8 h-[1px] bg-slate-300"></span>
+                    <span class="text-rose-500 font-serif italic">STOP</span>
+                    <span class="w-8 h-[1px] bg-slate-300"></span>
+                </h3>
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-rose-50">
+                    <p class="text-sm font-bold text-slate-700 mb-8 text-center">夫とのやり取りの中で「あ、また同じパターンかも」と気づいたときは</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-5">
+                            <span class="w-8 h-8 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold text-sm">1</span>
+                            <p class="text-base font-bold text-slate-800">ほんの1秒だけ止まってみる</p>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <span class="w-8 h-8 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold text-sm">2</span>
+                            <p class="text-base font-bold text-slate-800">心の中でそっと聞く 「私は本当はどうしたい？」</p>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <span class="w-8 h-8 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold text-sm">3</span>
+                            <p class="text-base font-bold text-slate-800">無理のない範囲で、少しだけ違う選び方をしてみる</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- たとえば -->
+            <div class="bg-slate-900 text-white p-8 md:p-12 rounded-3xl mb-12 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl"><i class="fas fa-magic"></i></div>
+                <h4 class="text-sm font-bold text-rose-400 uppercase tracking-widest mb-8 border-b border-white/10 pb-4">たとえば、こんなふうに。</h4>
+                <ul class="space-y-5 text-sm md:text-base font-medium">
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-rose-500 mt-1"></i> すぐに返さず「少し考えるね」と言う</li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-rose-500 mt-1"></i> 飲み込まずに、一言だけ気持ちを出す</li>
+                    <li class="flex items-start gap-3"><i class="fas fa-check text-rose-500 mt-1"></i> 無理に合わせず「今日はやめておく」を選ぶ</li>
+                </ul>
+                <p class="mt-10 text-center text-sm font-bold text-rose-300 italic">
+                    大きく変えなくて大丈夫。ほんの少しで十分ですよ。
+                </p>
+            </div>
+
+            <!-- 最後に -->
+            <div class="text-center space-y-8 pt-10">
+                <div class="text-rose-300 text-3xl mb-6">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <p class="text-base md:text-lg leading-loose text-slate-700 font-bold px-4">
+                    これまでのあなたの関わり方は、間違いではありません。<br><br>
+                    だからこそこれからは、その優しさを<br>
+                    少しだけ<span class="text-rose-500 border-b-2 border-rose-200">「自分にも向けてあげる」</span>だけでいい。
+                </p>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    全部を変えようとしなくて大丈夫。<br>
+                    気づいたときに、ひとつだけ選び直す。<br>
+                    それだけで、毎日は少しずつ変わっていきます。
+                </p>
+                
+                <p class="text-lg text-rose-500 font-serif font-black italic pt-12">ここまで読んでくれて、ありがとう。</p>
+
+                <!-- 誘導ボタン -->
+                <div class="mt-20">
+                    <a href="https://ovkhxfrm.autosns.app/addfriend/s/xDLWHmI9Qz/@532jbyfw" target="_blank" class="inline-flex items-center justify-center gap-4 bg-[#06C755] text-white px-10 py-5 rounded-full font-black text-base md:text-lg hover:brightness-105 active:scale-95 transition-all shadow-xl w-full">
+                        <i class="fab fa-line text-2xl"></i>
+                        <span>彩瀬みきに心のモヤモヤを相談する</span>
+                    </a>
+                </div>
+
+                <button onclick="location.reload()" class="mt-16 text-[10px] font-black text-rose-300 hover:text-rose-500 transition-colors uppercase tracking-[0.4em]">
+                    Restart Session
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-16 text-center text-[10px] text-rose-300 tracking-[0.4em] uppercase border-t border-rose-100 mt-20 mx-10">
+        &copy; 2026 Inner Peace Guide | Produced by Miki Ayase
+    </footer>
+
+    <script>
+        const scenes = [
+            { a: "夫の機嫌を気にして、自分の言いたいことを後回しにしてしまう", b: "タイミングを見てでも、自分の気持ちを少し伝えてみようと思う" },
+            { a: "どうせ分かってもらえないと思って、話す前にあきらめてしまう", b: "全部じゃなくていいから、一言だけでも伝えてみようと思う" },
+            { a: "その場の空気を優先して、自分の気持ちは後回しになることが多い", b: "空気も大事にしながら、自分の気持ちも少し大事にしてみる" },
+            { a: "モヤモヤしても「仕方ない」と思ってそのままにする", b: "そのモヤモヤに気づいて、自分の気持ちを少し見てあげる" },
+            { a: "感情的になってしまったり、何も言えず終わることがある", b: "一度立ち止まって、自分の言葉を選び直してみる" },
+            { a: "どうせ変わらないと思ってしまう", b: "相手は変わらなくても、自分の関わり方は変えられると思う" },
+            { a: "頑張って向き合っているのに、なぜか疲れてしまう", b: "少しだけ力を抜いて、自分のペースも大事にしてみる" }
+        ];
+
+        let currentIdx = 0;
+        let countA = 0;
+
+        function nextStep() {
+            document.getElementById('screen-intro').classList.remove('active');
+            document.getElementById('screen-quiz').classList.add('active');
+            initProgressDots();
+            showQuestion();
+        }
+
+        function initProgressDots() {
+            const container = document.getElementById('progress-container');
+            container.innerHTML = scenes.map((_, i) => `<div class="progress-dot" id="dot-${i}"></div>`).join('');
+        }
+
+        function showQuestion() {
+            const data = scenes[currentIdx];
+            document.getElementById('q-title').innerText = `場面 ${currentIdx + 1}`;
+            document.getElementById('text-A').innerText = data.a;
+            document.getElementById('text-B').innerText = data.b;
+            
+            document.querySelectorAll('.progress-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === currentIdx);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function recordAnswer(choice) {
+            if (choice === 'A') countA++;
+            
+            if (currentIdx < scenes.length - 1) {
+                currentIdx++;
+                const box = document.getElementById('question-box');
+                box.style.opacity = 0;
+                setTimeout(() => {
+                    showQuestion();
+                    box.style.opacity = 1;
+                }, 300);
+            } else {
+                finish();
+            }
+        }
+
+        function finish() {
+            document.getElementById('screen-quiz').classList.remove('active');
+            document.getElementById('screen-result').classList.add('active');
+            if (countA > 0) {
+                document.getElementById('awareness-panel').classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
